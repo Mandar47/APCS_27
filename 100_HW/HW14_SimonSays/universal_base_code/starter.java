@@ -1,6 +1,6 @@
 /*
- *	Author:
- *  Date:
+ *	Author: Armand Vartanian
+ *  Date: 11/22/26
  * 	Collaborator(s): 
 */
 
@@ -24,38 +24,55 @@ class starter {
         */
 
         //  Given the Colors class, use the following method calls to help this program.
-        Colors.print("Test 1");         // This prints out the value given without a new line   
+        /* Colors.print("Test 1");         // This prints out the value given without a new line   
         Colors.println("Test 2");       // This prints out the value given then a new line
         Colors.print("Test 3", "BRIGHT_Red");       // 2 String parameters: Value, Color of text
         Colors.println("Test 4", "BRIGHT_Red");     // 2 String parameters: Value, Color of text WITH a new line after
         Colors.print("Test 5", "BRIGHT_Red", "BG_Blue");         // 3 String parameters: Value, Color of text, Color of background
-        Colors.println("Test 6", "BRIGHT_Red", "BG_Blue");       // 3 String parameters: Value, Color of text, Color of background WITH a new line after
+        Colors.println("Test 6", "BRIGHT_Red", "BG_Blue");       // 3 String parameters: Value, Color of text, Color of background WITH a new line after */
         // Notice: for the colors, you must concatenate "BRIGHT_" or "BG_" to the input parameter to get the bright or background versions of the colors.
 
         // Feel free to comment out the test code above when you start your assignment
-
+        
         if(diff == 1){
-            /*
-                Difficulty level 1:
-                    The user will receive a series of colors as words (ex. "Red", "Blue", "Green", etc.)
-                    The user must type in the colors in the correct order
-
-                1. The game should repeat until the player loses
-                2. Each round, a new set of words is generated. The game starts at 1 word and adds one more word each round.
-                    - All words should be randomly chosen and stored to be checked later
-                    - Print each word when generated for the user to start to memorize
-                3. Tell the user to memorize the phrase then start the count down of 5 seconds
-                4. After the delay, print a bunch of new lines to clear the screen
-                5. Prompt the user to type in each color one at a time
-                    - Take in as many inputs as there words generated
-                    - Check all words against the generated list of words
-                    - ALL words should be taken in, THEN you can tell the user if they lost
-                    - This means checking and keeping track of if they lost or not
-                6. Once all inputs are taken in 
-                    - Tell the user if they lost or won
-                    - If they lost, print out the correct series of colors and end the game
-                    - If they won, start a new round with one more word (start back at step 1)
-            */
+            boolean winning = true;
+            int rounds = 1;
+            
+           while (winning == true){
+            String[] word = new String[rounds];
+            String[] guess = new String[rounds];
+            for(int i = 0; i < word.length; i++){
+                word[i] = getColorWord();
+                System.out.println(word[i]);
+            }
+            System.out.println("Memorize the phrase above");
+            System.out.print("You have: ");
+                delay(5);
+                for(int i = 0; i<30; i++){
+                    System.out.println();
+                }
+                System.out.println("Type the words one at a time!");
+                for(int i = 0; i < word.length; i++){
+                    
+                    guess[i] = sc.nextLine();
+                    
+                }
+                for(int i = 0; i < word.length; i++){
+                    if (!word[i].equalsIgnoreCase(guess[i])){
+                        winning = false;
+                
+                    }
+                } 
+                if (winning == true){
+                    System.out.println("That was correct! You can move onto the next round!");
+                    rounds++;
+                } else {
+                    System.out.println("That was not correct! Better luck next time.");
+                    for(int i = 0; i < word.length; i++){
+                        System.out.println(word[i]);
+                    }
+                }
+           }
 
 
         }
@@ -69,7 +86,63 @@ class starter {
                     Both the text words and the text colors should be stored to be checked later
             */
 
-
+           boolean winning = true;
+            int rounds = 1;
+            
+           while (winning == true){
+            String[] word = new String[rounds];
+            String[] colors = new String[rounds];
+            String[] guess = new String[rounds];
+            for(int i = 0; i < word.length; i++){
+                word[i] = getColorWord();
+                colors[i] = getColorWord();
+                Colors.println(word[i], "BRIGHT_" + colors[i]);
+            }
+            System.out.println("Memorize the phrase above");
+            System.out.print("You have: ");
+                delay(5);
+                for(int i = 0; i<30; i++){
+                    System.out.println();
+                }
+                int rng = (int)((Math.random()*2)+1);
+                if (rng == 1){
+                    System.out.println("Type the WORDS one at a time!");
+                } else {
+                    System.out.println("Type the TEXT COLORS one at a time!");
+                }
+                for(int i = 0; i < word.length; i++){ 
+                    guess[i] = sc.nextLine();    
+                }
+                for(int i = 0; i < word.length; i++){
+                    if (rng == 1){
+                        if (!word[i].equalsIgnoreCase(guess[i])){
+                        winning = false;
+                        }
+                    } else {
+                        if (!colors[i].equalsIgnoreCase(guess[i])){
+                        winning = false;
+                    }
+                    
+                    
+                    }
+                } 
+                if (winning == true){
+                    System.out.println("That was correct! You can move onto the next round!");
+                    rounds++;
+                } else {
+                    System.out.println("That was not correct! Better luck next time.");
+                    if (rng == 1){
+                        for(int i = 0; i < word.length; i++){
+                        System.out.println(word[i]);
+                        }
+                    } else {
+                        for(int i = 0; i < colors.length; i++){
+                        System.out.println(colors[i]);
+                        }
+                    }
+                    
+                }
+           }
         }
         else if(diff == 3){
             /*
@@ -81,8 +154,76 @@ class starter {
                     All of the text words, the text colors and the background colors should be stored to be checked later
             */
         
+           boolean winning = true;
+            int rounds = 1;
+            
+           while (winning == true){
+                String[] word = new String[rounds];
+                String[] colors = new String[rounds];
+                String[] guess = new String[rounds];
+                String[] background = new String[rounds];
+                for(int i = 0; i < word.length; i++){
+                    word[i] = getColorWord();
+                    colors[i] = getColorWord();
+                    background[i] = getColorWord();
+                    Colors.println(word[i], "BRIGHT_" + colors[i], "BG_" + background[i]);
+                }
+                System.out.println("Memorize the phrase above");
+                System.out.print("You have: ");
+                delay(5);
+                for(int i = 0; i<30; i++){
+                    System.out.println();
+                }
+                int rng = (int)((Math.random()*3)+1);
+                if (rng == 1){
+                    System.out.println("Type the WORDS one at a time!");
+                } else if (rng == 2) {
+                    System.out.println("Type the TEXT COLORS one at a time!");
+                } else {
+                    System.out.println("Type the BACKGROUND COLORS one at a time!");
 
+                }
+                for(int i = 0; i < word.length; i++){ 
+                    guess[i] = sc.nextLine();    
+                }
+                for(int i = 0; i < word.length; i++){
+                    if (rng == 1){
+                        if (!word[i].equalsIgnoreCase(guess[i])){
+                        winning = false;
+                        }
+                    } else if (rng == 2) {
+                        if (!colors[i].equalsIgnoreCase(guess[i])){
+                        winning = false;
+                        }
+                    } else {
+                        if (!background[i].equalsIgnoreCase(guess[i])){
+                        winning = false;
+                        }
+                    
+                    }
+                } 
+                if (winning == true){
+                    System.out.println("That was correct! You can move onto the next round!");
+                    rounds++;
+                } else {
+                    System.out.println("That was not correct! Better luck next time.");
+                    if (rng == 1){
+                        for(int i = 0; i < word.length; i++){
+                        System.out.println(word[i]);
+                        }
+                    } else if (rng == 2) {
+                        for(int i = 0; i < colors.length; i++){
+                        System.out.println(colors[i]);
+                        }
+                    } else {
+                        for(int i = 0; i < background.length; i++){
+                        System.out.println(background[i]);
+                        }
+                    } 
+                }
+           }
         }
+        
         else {
             System.out.println("Wrong number, try again.");
         }

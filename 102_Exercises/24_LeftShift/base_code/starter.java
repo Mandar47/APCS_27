@@ -21,24 +21,36 @@ class starter {
 		printArray(tvChars);
 		System.out.println("---------------------------------------------");
 
-		/*
 		printArray(tvChars);
 		System.out.println("---------------------------------------------");
 		leftShift(tvChars, 5);
 		printArray(tvChars);
 		System.out.println("---------------------------------------------");
-		*/
 	}
 
 	public static void printArray(String[] arr){
-
+		for(int i = 0; i < arr.length; i++){
+			System.out.println(arr[i]);
+		}
 	}
 
 	public static void leftShift(String [] arr){
-
+		String x = arr[arr.length-1];
+		for(int i = 0; i < arr.length; i++){
+			if (i == 19) {
+				arr[arr.length - 2] = x;
+			} else if (i >= 1){
+				arr[i-1] = arr[i];
+			} else if (i == 0) {
+				arr[arr.length-1] = arr[0];
+			} 
+			
+		}
 	}
 
 	public static void leftShift(String [] arr, int num){
-
+		for(int i = 0; i < num; i ++){
+			leftShift(arr);
+		}
 	}
 }
